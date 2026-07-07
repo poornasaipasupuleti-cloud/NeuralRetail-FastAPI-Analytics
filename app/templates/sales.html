@@ -92,8 +92,7 @@
 
     <div class="card-body text-center">
 
-        <img src="{{ monthly_chart }}"
-             class="img-fluid">
+        {{ monthly_chart|safe }}
 
     </div>
 
@@ -106,8 +105,7 @@
 
     <div class="card-body text-center">
 
-        <img src="{{ daily_chart }}"
-             class="img-fluid">
+        {{ daily_chart|safe }}
 
     </div>
 
@@ -120,8 +118,7 @@
 
     <div class="card-body text-center">
 
-        <img src="{{ customer_chart }}"
-             class="img-fluid">
+        {{ customer_chart|safe }}
 
     </div>
 

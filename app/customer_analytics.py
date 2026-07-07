@@ -1,9 +1,6 @@
-import matplotlib
-matplotlib.use("Agg")
-
 import pandas as pd
-import matplotlib.pyplot as plt
 import os
+import plotly.express as px
 
 # Load dataset once
 df = pd.read_csv("data/Online_Retail.csv")
@@ -134,55 +131,46 @@ def top_clv_customers():
         .reset_index()
     )
 def segment_chart():
-    plt.savefig("app/static/segment_chart.png")
-
-    print("Segment chart saved!")
 
     segments = segment_counts()
 
-    plt.figure(figsize=(6, 6))
+    segment_df = pd.DataFrame({
+        "Segment": list(segments.keys()),
+        "Customers": list(segments.values())
+    })
 
-    plt.pie(
-        segments.values(),
-        labels=segments.keys(),
-        autopct='%1.1f%%'
+    fig = px.pie(
+        segment_df,
+        names="Segment",
+        values="Customers",
+        title="Customer Segment Distribution",
+        hole=0.4
     )
 
-    plt.title("Customer Segments")
+    fig.update_traces(textinfo="percent+label")
 
-    os.makedirs("app/static", exist_ok=True)
-
-    chart_path = "app/static/segment_chart.png"
-
-    plt.savefig(chart_path)
-
-    plt.close()
-
-    return "/static/segment_chart.png"
+    return fig.to_html(full_html=False)
 def top_customer_chart():
-    plt.savefig("app/static/top_customers.png")
-
-    print("Top customer chart saved!")
 
     top = (
         df.groupby("CustomerID")["Revenue"]
         .sum()
         .sort_values(ascending=False)
         .head(10)
+        .reset_index()
     )
 
-    plt.figure(figsize=(10, 5))
+    fig = px.bar(
+        top,
+        x="CustomerID",
+        y="Revenue",
+        title="Top 10 Customers by Revenue",
+        text_auto=".2s"
+    )
 
-    top.plot(kind="bar")
+    fig.update_layout(
+        xaxis_title="Customer ID",
+        yaxis_title="Revenue"
+    )
 
-    plt.title("Top 10 Customers by Revenue")
-
-    plt.ylabel("Revenue")
-
-    chart_path = "app/static/top_customers.png"
-
-    plt.savefig(chart_path)
-
-    plt.close()
-
-    return "/static/top_customers.png"
+    return fig.to_html(full_html=False)

@@ -1,8 +1,5 @@
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
+import plotly.express as px
 
 df = pd.read_csv("data/Online_Retail.csv")
 
@@ -55,24 +52,21 @@ def product_revenue_chart():
 
     revenue_products = top_revenue_products()
 
-    plt.figure(figsize=(10, 5))
-
-    plt.bar(
-        revenue_products["Description"],
-        revenue_products["Revenue"]
+    fig = px.bar(
+        revenue_products,
+        x="Description",
+        y="Revenue",
+        title="Top Revenue Products",
+        text_auto=".2s"
     )
 
-    plt.title("Top Revenue Products")
+    fig.update_layout(
+        xaxis_title="Product",
+        yaxis_title="Revenue",
+        xaxis_tickangle=-45
+    )
 
-    plt.xticks(rotation=90)
-
-    plt.tight_layout()
-
-    plt.savefig("app/static/product_revenue.png")
-
-    plt.close()
-
-    return "/static/product_revenue.png"
+    return fig.to_html(full_html=False)
 def abc_analysis():
 
     product_rev = (

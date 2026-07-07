@@ -1,8 +1,5 @@
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
+import plotly.express as px
 
 df = pd.read_csv("data/Online_Retail.csv")
 
@@ -96,50 +93,37 @@ def sales_monthly_chart():
 
     monthly = monthly_revenue_trend()
 
-    plt.figure(figsize=(10,5))
-
-    plt.plot(
-        monthly["InvoiceDate"],
-        monthly["Revenue"]
+    fig = px.line(
+        monthly,
+        x="InvoiceDate",
+        y="Revenue",
+        title="Monthly Revenue Trend",
+        markers=True
     )
 
-    plt.title("Monthly Revenue Trend")
-
-    plt.xticks(rotation=45)
-
-    plt.tight_layout()
-
-    plt.savefig(
-        "app/static/monthly_sales.png"
+    fig.update_layout(
+        xaxis_title="Month",
+        yaxis_title="Revenue"
     )
 
-    plt.close()
-
-    return "/static/monthly_sales.png"
+    return fig.to_html(full_html=False)
 def daily_sales_chart():
 
     daily = daily_sales_trend()
 
-    plt.figure(figsize=(12, 5))
-
-    plt.plot(
-        daily["InvoiceDate"],
-        daily["Revenue"]
+    fig = px.line(
+        daily,
+        x="InvoiceDate",
+        y="Revenue",
+        title="Daily Sales Trend"
     )
 
-    plt.title("Daily Sales Trend")
-
-    plt.xticks(rotation=45)
-
-    plt.tight_layout()
-
-    plt.savefig(
-        "app/static/daily_sales.png"
+    fig.update_layout(
+        xaxis_title="Date",
+        yaxis_title="Revenue"
     )
 
-    plt.close()
-
-    return "/static/daily_sales.png"
+    return fig.to_html(full_html=False)
 def customer_type_chart():
 
     repeat = repeat_customers()
@@ -148,25 +132,19 @@ def customer_type_chart():
 
     one_time = total - repeat
 
-    plt.figure(figsize=(6,6))
+    customer_df = pd.DataFrame({
+        "Customer Type": ["Repeat", "One-Time"],
+        "Customers": [repeat, one_time]
+    })
 
-    plt.pie(
-        [repeat, one_time],
-        labels=[
-            "Repeat",
-            "One-Time"
-        ],
-        autopct="%1.1f%%"
+    fig = px.pie(
+        customer_df,
+        names="Customer Type",
+        values="Customers",
+        title="Customer Type Distribution",
+        hole=0.4
     )
 
-    plt.title(
-        "Customer Type Distribution"
-    )
+    fig.update_traces(textinfo="percent+label")
 
-    plt.savefig(
-        "app/static/customer_type.png"
-    )
-
-    plt.close()
-
-    return "/static/customer_type.png"
+    return fig.to_html(full_html=False)

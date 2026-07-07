@@ -148,8 +148,7 @@
 
     <div class="card-body text-center">
 
-        <img src="{{ top_chart }}"
-             class="img-fluid">
+        {{ top_chart|safe }}
 
     </div>
 
@@ -197,8 +196,7 @@
 
     <div class="card-body text-center">
 
-        <img src="{{ segment_img }}"
-             class="img-fluid">
+        {{ segment_img|safe }}
 
     </div>
 
