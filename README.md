@@ -108,19 +108,23 @@ http://127.0.0.1:8000
 
 ## Executive Dashboard
 
-![Executive Dashboard](screenshots/executive_dashboard.png)
+<img width="796" height="1967" alt="Executive_Dashboard" src="https://github.com/user-attachments/assets/2ef29d55-8b95-406f-b4b0-6e915af069f1" />
+
 
 ## Customer Dashboard
 
-![Customer Dashboard](screenshots/customer_dashboard.png)
+<img width="796" height="3211" alt="Customer_Analytics" src="https://github.com/user-attachments/assets/bb344e34-573e-447a-9ce9-b918913237dc" />
+
 
 ## Product Dashboard
 
-![Product Dashboard](screenshots/product_dashboard.png)
+<img width="796" height="2460" alt="Product_Analytics" src="https://github.com/user-attachments/assets/e108dff1-2208-4afa-a9c3-4ba87a3d73d5" />
+
 
 ## Sales Dashboard
 
-![Sales Dashboard](screenshots/sales_dashboard.png)
+<img width="796" height="3391" alt="Sales_Analytics" src="https://github.com/user-attachments/assets/ef621b3e-8003-4e74-a5fc-9b40f5c56335" />
+
 
 ---
 
